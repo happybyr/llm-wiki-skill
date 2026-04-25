@@ -7,7 +7,7 @@ base.
 ## 1. Prerequisites
 
 - Trae installed, with workspace-level skills enabled
-- A target directory where the knowledge base will live (recommend `~/obsidian-knowledge/`)
+- A target directory where the knowledge base will live (default `/Users/Shared/obsidian-knowladge/` — see §2.1 of `SKILL.md` for why)
 - (Optional) Obsidian installed, pointing to the same directory as a vault
 
 ## 2. Install the skill
@@ -47,8 +47,8 @@ ln -s ~/src/llm-wiki-skill/skill <your-workspace>/.trae/skills/llm-wiki
 ## 3. Set the wiki path
 
 Open `.trae/skills/llm-wiki/SKILL.md` and edit §2.1 if your wiki lives somewhere
-other than `~/obsidian-knowledge/`. Trae does not support environment variables
-in skills, so the path must be written into the file.
+other than `/Users/Shared/obsidian-knowladge/`. Trae does not support environment
+variables in skills, so the path must be written into the file.
 
 ## 4. Verify activation
 

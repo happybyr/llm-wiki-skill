@@ -15,7 +15,7 @@ Two common layouts:
 ### Layout A — install into the wiki directory itself
 
 ```bash
-cd ~/obsidian-knowledge
+cd /Users/Shared/obsidian-knowladge
 cp <repo>/skill/SKILL.md ./CLAUDE.md
 ```
 
@@ -44,7 +44,7 @@ When asked to ingest / distill / save to the wiki, follow
 
 Edit §2.1 of the copied SKILL to point to your wiki directory.
 Claude Code does not expand `~` reliably across OS contexts, so prefer an
-absolute path such as `/Users/<you>/obsidian-knowledge/`.
+absolute path such as the default `/Users/Shared/obsidian-knowladge/`.
 
 ## 3. Fill in the §6.4 Claude Code section
 

@@ -48,7 +48,14 @@ Invoke when the user's intent matches:
 
 ### 2.1 Location
 
-**Default path:** `~/obsidian-knowledge/`
+**Default path:** `/Users/Shared/obsidian-knowladge/`
+
+> Why this path? Many agents (Trae, Claude Code, sandboxed CLI agents)
+> only allow file access inside the current workspace or a narrow
+> allowlist. `/Users/Shared/` is a macOS-wide shared directory with
+> world-writable sticky permissions, typically whitelisted by default
+> or trivially added. This makes the wiki reachable from any workspace
+> without per-project path tweaking.
 
 Each agent resolves this path differently — see §6.*. If the directory does not exist, follow §3.1 to initialize.
 
@@ -329,7 +336,7 @@ Also list agent-specific caveats (permissions, timeouts, Chinese trigger matchin
 
 **Trae-specific notes:**
 
-- **No `$WIKI_PATH` env support.** Replace `~/obsidian-knowledge/` with an absolute path per user.
+- **No `$WIKI_PATH` env support.** The default `/Users/Shared/obsidian-knowladge/` is an absolute path and usually works as-is; replace it only if the user has picked a different wiki location.
 - **Skill scope is workspace-level.** `.trae/skills/llm-wiki/SKILL.md` is only active inside that workspace; to use elsewhere, copy the directory.
 - **Lint implementation.** No bundled scripts. Use `Grep` to scan `\[\[[^\]]+\]\]`, `Glob` to list `*.md`, `Read` to extract frontmatter. For complex batches, `Write` a temporary Python script to `/tmp/` and `RunCommand` it.
 - **Trigger matching.** Chinese interaction relies on §1.2 triggers. When the user says "沉淀 / 归档 / 存进 obsidian" this skill must activate.

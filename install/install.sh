@@ -13,8 +13,8 @@
 #                  (pass --replace to overwrite the bundled skill instead)
 #   claude-code -> $PWD/.claude/llm-wiki.md
 #
-# The knowledge-base path inside SKILL.md (default ~/obsidian-knowledge) must
-# still be edited by the user after install if a different location is wanted.
+# The knowledge-base path inside SKILL.md (default /Users/Shared/obsidian-knowladge)
+# must still be edited by the user after install if a different location is wanted.
 
 set -euo pipefail
 
@@ -45,7 +45,7 @@ case "${agent}" in
     mkdir -p "${dest}"
     cp "${SKILL_SRC}" "${dest}/SKILL.md"
     echo "Installed Trae skill -> ${dest}/SKILL.md"
-    echo "Next: edit §2.1 of that file if your wiki path is not ~/obsidian-knowledge/"
+    echo "Next: edit §2.1 of that file if your wiki path is not /Users/Shared/obsidian-knowladge/"
     ;;
 
   hermes)

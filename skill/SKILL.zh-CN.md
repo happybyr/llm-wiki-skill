@@ -51,7 +51,9 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 
 ### 2.1 位置
 
-**默认路径**：`~/obsidian-knowledge/`（用户可按需覆盖；各 Agent 的路径解析方式见 §6）
+**默认路径**：`/Users/Shared/obsidian-knowladge/`（用户可按需覆盖；各 Agent 的路径解析方式见 §6）
+
+> 为什么选这个路径？很多 Agent（Trae、Claude Code、沙箱化的 CLI Agent）只允许访问当前 workspace 或少量白名单目录，`~/` 下的目录通常读不到。`/Users/Shared/` 是 macOS 原生的跨用户共享目录（sticky 权限 world-writable），大多数 Agent 默认可访问或很容易加白名单，方便从任意 workspace 统一写入同一个 vault。
 
 若该目录不存在，按 §3.1「初始化」建库。
 

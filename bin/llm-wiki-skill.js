@@ -13,8 +13,8 @@
  *                  (pass --replace to overwrite the bundled skill instead)
  *   claude-code -> <cwd>/.claude/llm-wiki.md
  *
- * The knowledge-base path inside SKILL.md (default ~/obsidian-knowledge) must
- * still be edited by the user after install if a different location is wanted.
+ * The knowledge-base path inside SKILL.md (default /Users/Shared/obsidian-knowladge)
+ * must still be edited by the user after install if a different location is wanted.
  */
 
 'use strict';
@@ -68,7 +68,7 @@ function main(argv) {
       const dest = path.join(workspace, '.trae', 'skills', 'llm-wiki', 'SKILL.md');
       copySkill(dest);
       console.log(`Installed Trae skill -> ${dest}`);
-      console.log('Next: edit §2.1 of that file if your wiki path is not ~/obsidian-knowledge/');
+      console.log('Next: edit §2.1 of that file if your wiki path is not /Users/Shared/obsidian-knowladge/');
       break;
     }
 

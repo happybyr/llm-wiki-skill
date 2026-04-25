@@ -34,7 +34,7 @@ cp skill/SKILL.md ~/.hermes/skills/research/llm-wiki-shared/SKILL.md
 Hermes reads `WIKI_PATH` from `~/.hermes/.env`:
 
 ```bash
-echo 'WIKI_PATH=~/obsidian-knowledge' >> ~/.hermes/.env
+echo 'WIKI_PATH=/Users/Shared/obsidian-knowladge' >> ~/.hermes/.env
 ```
 
 If `WIKI_PATH` is unset, Hermes falls back to `~/wiki`.
