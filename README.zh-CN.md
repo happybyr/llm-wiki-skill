@@ -39,10 +39,18 @@
 或一键安装：
 
 ```bash
+# 直接从 GitHub 拉取执行（不用 clone，也没发到 npm）
+npx github:happybyr/llm-wiki-skill trae
+npx github:happybyr/llm-wiki-skill hermes
+npx github:happybyr/llm-wiki-skill claude-code
+
+# 或者本地 clone 后：
 ./install/install.sh trae
 ./install/install.sh hermes
 ./install/install.sh claude-code
 ```
+
+> 本包**未发布到 npm**，`npx` 直接从 GitHub 拉，所以要记得仓库名 `github:happybyr/llm-wiki-skill`。需要 Node.js ≥ 16。
 
 ## 仓库结构
 
@@ -50,12 +58,15 @@
 llm-wiki-skill/
 ├── README.md / README.zh-CN.md
 ├── LICENSE / CHANGELOG.md / CREDITS.md
+├── package.json           # 支撑 `npx github:happybyr/llm-wiki-skill`
 ├── skill/
 │   ├── SKILL.md           # 英文主版本
 │   └── SKILL.zh-CN.md     # 中文版
+├── bin/
+│   └── llm-wiki-skill.js  # Node 版 installer（npx 调用）
 ├── install/
 │   ├── trae.md / hermes.md / claude-code.md
-│   └── install.sh
+│   └── install.sh         # bash 回退方案
 └── examples/
     ├── SCHEMA.example.md
     ├── index.example.md

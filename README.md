@@ -43,10 +43,20 @@ Pick your agent and follow the corresponding install guide:
 Or use the one-liner installer:
 
 ```bash
+# Run directly from GitHub (no clone, no npm publish needed)
+npx github:happybyr/llm-wiki-skill trae
+npx github:happybyr/llm-wiki-skill hermes
+npx github:happybyr/llm-wiki-skill claude-code
+
+# Or, from a local clone:
 ./install/install.sh trae
 ./install/install.sh hermes
 ./install/install.sh claude-code
 ```
+
+> This package is **not published to the npm registry**. `npx` fetches it
+> straight from GitHub, so you need to remember the `github:happybyr/llm-wiki-skill`
+> spec. Requires Node.js ≥ 16.
 
 ## Repository layout
 
@@ -57,16 +67,20 @@ llm-wiki-skill/
 ├── LICENSE                # MIT
 ├── CHANGELOG.md
 ├── CREDITS.md             # Upstream acknowledgements
+├── package.json           # Enables `npx github:happybyr/llm-wiki-skill`
 │
 ├── skill/
 │   ├── SKILL.md           # The skill (English, primary)
 │   └── SKILL.zh-CN.md     # The skill (Chinese)
 │
+├── bin/
+│   └── llm-wiki-skill.js  # Node installer (invoked by npx)
+│
 ├── install/
 │   ├── trae.md
 │   ├── hermes.md
 │   ├── claude-code.md
-│   └── install.sh
+│   └── install.sh         # Bash fallback
 │
 └── examples/
     ├── SCHEMA.example.md

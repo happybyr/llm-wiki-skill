@@ -1,0 +1,38 @@
+{
+  "name": "llm-wiki-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-agent skill for maintaining an Obsidian LLM Wiki (Karpathy-style, ported from Hermes). Installed via `npx github:happybyr/llm-wiki-skill`.",
+  "bin": {
+    "llm-wiki-skill": "bin/llm-wiki-skill.js"
+  },
+  "files": [
+    "bin",
+    "skill",
+    "install",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CREDITS.md"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "author": "happybyr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/happybyr/llm-wiki-skill.git"
+  },
+  "keywords": [
+    "obsidian",
+    "knowledge-base",
+    "llm-wiki",
+    "agent-skill",
+    "trae",
+    "hermes",
+    "claude-code"
+  ]
+}
