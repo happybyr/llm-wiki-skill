@@ -1,7 +1,8 @@
----
+***
+
 name: "llm-wiki"
 description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ + 实体概念层 + SCHEMA）。当用户说沉淀/总结成知识/记下来/归档/存进 obsidian/存到 obsidian/加到知识库/整理到 wiki/整理 inbox/查一下知识库/调研并归档/lint wiki/ingest into wiki/save to vault/save to obsidian 时触发。尤其适用于'把这段内容/对话/交流/文章沉淀进来'这类意图。"
----
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # LLM Wiki — 跨 Agent 通用 Skill（中文版）
 
@@ -11,7 +12,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 
 > **English version**: [SKILL.md](./SKILL.md)
 
----
+***
 
 ## 0. 给维护者 / 新接入 Agent 的话（先读这段！）
 
@@ -22,7 +23,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 - **接入新 Agent 的唯一操作**：让那个 Agent 自己读这份 SKILL，在 §6 追加一节（§6.N「<你的名字>」），按下面的表格格式填工具映射表 + 特殊注意事项。**不要 fork，不要改 §1–§5**（除非是规则本身升级）。
 - 如果你发现 §1–§5 的某条规则和你所在 Agent 的能力矛盾，不要私自改通用层；把矛盾记到 §7「变更记录」里，让人工或高优先级 Agent 裁决。
 
----
+***
 
 ## 1. 这是什么 / 何时触发
 
@@ -44,7 +45,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 
 **识别原则**：只要用户的意图是"**把某段信息存进/沉淀进/总结进一个持久化的、交叉链接的知识库**"，无论字面是否完全命中上述词表，都应触发本 skill。obsidian / vault / wiki / knowledge base / 知识库 / 笔记库 可视为同义词。
 
----
+***
 
 ## 2. 知识库位置与三层架构（通用）
 
@@ -76,7 +77,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 - **Layer 2 Wiki**：Agent 拥有。创建、更新、交叉引用。
 - **Layer 3 Schema**：`SCHEMA.md` 定义结构、约定、tag 分类法。
 
----
+***
 
 ## 3. 核心操作（通用 SOP）
 
@@ -106,6 +107,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 用户给出一条 URL / 文件 / 粘贴文本时：
 
 ① **落 raw**：
+
 - URL → 用**抓网页**工具取 Markdown，存到 `raw/articles/<描述性文件名>.md`
 - PDF → 同上，存 `raw/papers/`
 - 粘贴文本 → 存对应 `raw/` 子目录
@@ -118,6 +120,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 ③ **查重**：读 `index.md` 并用**内容搜索**工具查提到的实体 / 概念是否已有页。这是"不断长大的 wiki"和"一堆重复"的分水岭。
 
 ④ **写 / 更新 wiki 页**：
+
 - 新实体 / 概念：只有达到 SCHEMA 里的 Page Thresholds（2+ 来源提及，或对单一来源是核心）才建页
 - 已有页：追加新信息，更新事实，bump `updated` 日期。矛盾时按 §4.6 Update Policy
 - 交叉引用：每个新页 / 更新页至少有 2 条出向 `[[wikilink]]`，并检查反向链接
@@ -126,6 +129,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 - Confidence：单一来源 / 观点重 / 快变动的断言，frontmatter 里 `confidence: medium | low`
 
 ⑤ **更新导航**：
+
 - 把新页按分区、按字母序加入 `index.md`
 - 更新 index 表头的 "Total pages" 与 "Last updated"
 - `log.md` 追加：`## [YYYY-MM-DD] ingest | <Source Title>`，列出所有新建 / 更新的文件
@@ -141,7 +145,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 ① 读 `index.md` 找相关页
 ② 100+ 页的 wiki：再用**内容搜索**扫 `*.md` 找关键词
 ③ **读文件**取相关页
-④ 从编译好的知识合成回答，**引用源页**：「根据 [[page-a]] 和 [[page-b]]…」
+④ 从编译好的知识合成回答，**引用源页**：「根据 \[\[page-a]] 和 \[\[page-b]]…」
 ⑤ 有价值的回答（深度对比 / 新综合）归档到 `queries/` 或 `comparisons/`，琐碎查询不归
 ⑥ `log.md` 记一笔：query | <question>
 
@@ -163,7 +167,7 @@ description: "维护 Karpathy 风格的 Obsidian 个人知识库（三层 raw/ +
 12. **报告**：按严重度分组（死链 > 孤儿 > 源漂移 > 矛盾 > 陈旧 > 样式），给出具体路径与建议
 13. `log.md` 记一笔：`lint | N issues found`
 
----
+***
 
 ## 4. SCHEMA.md 模板与规则（通用）
 
@@ -215,6 +219,7 @@ sha256: <正文 sha256 hex>
 在 SCHEMA.md 定义 10–20 个顶层 tag。**新 tag 必须先加到 taxonomy 再用**。防止 tag 爆炸。
 
 AI/ML 领域示例：
+
 - Models: model, architecture, benchmark, training
 - People/Orgs: person, company, lab, open-source
 - Techniques: optimization, fine-tuning, inference, alignment, data
@@ -273,11 +278,11 @@ AI/ML 领域示例：
 - Structure created with SCHEMA.md, index.md, log.md
 ```
 
----
+***
 
 ## 5. 常见陷阱（通用）
 
-- **永远不要改 `raw/` 里的文件** — 源是不可变的。修正在 wiki 页里做。
+- **永远不要改** **`raw/`** **里的文件** — 源是不可变的。修正在 wiki 页里做。
 - **永远先 Orient** — 读 SCHEMA + index + 最近 log 再动手。跳过会导致重复 + 漏引用。
 - **永远更新 index.md 和 log.md** — 跳过导致 wiki 退化。它们是导航骨架。
 - **不要对一笔带过的提及建页** — 遵守 §4.5 阈值。
@@ -290,7 +295,7 @@ AI/ML 领域示例：
 - **矛盾显式处理** — 不要默默覆盖；两种立场带日期与来源都记下。
 - **Obsidian 兼容**：wiki 目录即 Obsidian vault，附件建议放 `raw/assets/`，开启 "Wikilinks"，装 Dataview 插件可用 `TABLE tags FROM "entities"` 这类查询。
 
----
+***
 
 ## 6. Agent 定制层（每个 Agent 一节）
 
@@ -314,47 +319,47 @@ AI/ML 领域示例：
 
 同时列出该 Agent 特有的注意事项（权限、超时、中文触发词匹配、env 注入方式等）。
 
----
+***
 
 ### 6.2 Trae
 
-| 语义动词            | Trae 工具                | 备注 |
-|---------------------|--------------------------|------|
-| 读文件              | `Read`                   | 支持 offset/limit，大文件分段读 |
-| 按内容搜索          | `Grep`                   | ripgrep 底层；用 `glob: "*.md"` 过滤 |
-| 按文件名搜索        | `Glob`                   | |
-| 写 / 覆盖文件       | `Write`                  | 写前必须先 `Read` 过该文件 |
-| 局部编辑文件        | `Edit`                   | 精确字符串替换，必须先 Read |
-| 创建目录            | `RunCommand` + `mkdir -p`| 没有原生 mkdir 工具 |
-| 抓网页并转 Markdown | `WebFetch`               | 对鉴权 / 私有 URL 会返回空；Gist 抓不到时拼 raw 地址 |
-| 执行命令 / 脚本     | `RunCommand`             | 设 `blocking: true`；避免 `cat`/`find`，用对应专用工具 |
-| 路径解析            | 手动展开 `~`             | Trae 不做 env 注入；在本 SKILL 里直接写死绝对路径或让用户在 workspace rules 里覆盖 |
+| 语义动词           | Trae 工具                   | 备注                                                         |
+| -------------- | ------------------------- | ---------------------------------------------------------- |
+| 读文件            | `Read`                    | 支持 offset/limit，大文件分段读                                     |
+| 按内容搜索          | `Grep`                    | ripgrep 底层；用 `glob: "*.md"` 过滤                             |
+| 按文件名搜索         | `Glob`                    | <br />                                                     |
+| 写 / 覆盖文件       | `Write`                   | 写前必须先 `Read` 过该文件                                          |
+| 局部编辑文件         | `Edit`                    | 精确字符串替换，必须先 Read                                           |
+| 创建目录           | `RunCommand` + `mkdir -p` | 没有原生 mkdir 工具                                              |
+| 抓网页并转 Markdown | `WebFetch`                | 对鉴权 / 私有 URL 会返回空；Gist 抓不到时拼 raw 地址                        |
+| 执行命令 / 脚本      | `RunCommand`              | 设 `blocking: true`；避免 `cat`/`find`，用对应专用工具                 |
+| 路径解析           | 手动展开 `~`                  | Trae 不做 env 注入；在本 SKILL 里直接写死绝对路径或让用户在 workspace rules 里覆盖 |
 
 **Trae 特有注意事项**：
 
-- **无 `$WIKI_PATH` env 支持**：在 §2.1 里硬编码 wiki 根路径，或放到用户维护的 project 级配置里。
+- **无** **`$WIKI_PATH`** **env 支持**：在 §2.1 里硬编码 wiki 根路径，或放到用户维护的 project 级配置里。
 - **Skill 作用域是 workspace**：`.trae/skills/llm-wiki/SKILL.md` 只在打开该 workspace 时生效。要在多个 project 里都能用，把整个 `.trae/skills/llm-wiki/` 目录拷到对应 project 根下。
 - **Lint 的 Python 实现**：本 SKILL 没带 scripts/，Agent 在 Trae 里跑 lint 时，直接用 `Grep` 扫 `\[\[[^\]]+\]\]` 构建出入向链接图、用 `Glob` 列 `*.md`、用 `Read` 拿 frontmatter。复杂场景可临时 `Write` 一个 Python 脚本到 `/tmp/` 再 `RunCommand` 跑。
 - **中文触发词**：Trae 在中文对话里要靠 §1.2 触发词匹配。用户用"沉淀/归档/记下来"时本 skill 就该激活。
 - **Write 前必须 Read**：Trae `Edit`/`Write` 强制要求先读过目标文件，第一次建文件前不需要，但重写已有文件前要先 Read。
 
----
+***
 
 ### 6.3 Hermes
 
 Hermes 有自带的官方实现（v2.1.0）：`~/.hermes/skills/research/llm-wiki/SKILL.md`。**在 Hermes 里优先走官方 skill**，本文件只作为跨 Agent 的规则镜像存在。
 
-| 语义动词            | Hermes 工具       | 备注 |
-|---------------------|-------------------|------|
-| 读文件              | `read_file`       | 支持 offset/lines |
-| 按内容搜索          | `search_files`    | `path` + `file_glob` |
-| 按文件名搜索        | `search_files`    | `target="files"` |
-| 写 / 覆盖文件       | `write_file`      | |
-| 局部编辑文件        | 对应编辑 tool     | |
-| 创建目录            | 通过 shell / 编辑 | |
-| 抓网页并转 Markdown | `web_extract`     | 支持 PDF |
-| 执行命令 / 脚本     | `execute_code`    | Python 直接跑，lint 逻辑内联即可 |
-| 路径解析            | 读 `WIKI_PATH` env| 在 `~/.hermes/.env` 设 `WIKI_PATH=...`，fallback `~/wiki` |
+| 语义动词           | Hermes 工具         | 备注                                                     |
+| -------------- | ----------------- | ------------------------------------------------------ |
+| 读文件            | `read_file`       | 支持 offset/lines                                        |
+| 按内容搜索          | `search_files`    | `path` + `file_glob`                                   |
+| 按文件名搜索         | `search_files`    | `target="files"`                                       |
+| 写 / 覆盖文件       | `write_file`      | <br />                                                 |
+| 局部编辑文件         | 对应编辑 tool         | <br />                                                 |
+| 创建目录           | 通过 shell / 编辑     | <br />                                                 |
+| 抓网页并转 Markdown | `web_extract`     | 支持 PDF                                                 |
+| 执行命令 / 脚本      | `execute_code`    | Python 直接跑，lint 逻辑内联即可                                 |
+| 路径解析           | 读 `WIKI_PATH` env | 在 `~/.hermes/.env` 设 `WIKI_PATH=...`，fallback `~/wiki` |
 
 **Hermes 特有**：
 
@@ -363,20 +368,47 @@ Hermes 有自带的官方实现（v2.1.0）：`~/.hermes/skills/research/llm-wik
 - 有配套的 `obsidian`、`arxiv` 相关 skill 可协作（`related_skills`）
 - 有 `obsidian-headless + systemd` 的多端同步方案（参考官方 SKILL.md 对应章节）
 
----
+***
 
 ### 6.4 Claude Code（占位，接入时自行补全）
 
 > 若你是 Claude Code 在读本 skill：请按 §6.1 空表格式，在下方填好你的工具映射（`Read`/`Grep`/`Glob`/`Edit`/`Write`/`Bash`/`WebFetch`），列出 Claude Code 特有注意事项（如 `CLAUDE.md` 自动加载、workspace 发现规则、permission 设置），然后在 §7 加一条变更记录。
 > **不要改 §1–§5。**
 
----
+***
 
 ### 6.5 OpenClaw / 其他纯 system-prompt 型 Agent（占位）
 
 > 若你是无原生 skill 机制、只能靠 system prompt 的 Agent：请在此节描述如何把本 SKILL 全文注入 system prompt（例如通过 profile `cat SKILL.md` 注入），并列出你的文件 / 搜索工具名。
 
----
+***
+
+### 6.6 Aime
+
+> Aime 是字节跳动的云端 AI 助手，采用**云端与本地混合模型**：Agent 本体运行在云端，但对用户本机 wiki vault 的文件操作**必须路由到** **`local`** **任务**，才能在用户设备上执行。这是 Aime 最关键的特有约束。
+
+| 语义动词          | Aime 工具 / 机制          | 备注                                                     |
+| ------------- | --------------------- | ------------------------------------------------------ |
+| 读文件           | `read`                | 支持行范围；>30k 字符的文件会被截断，大页面需分段读取                          |
+| 按内容搜索         | `grep_search`         | 底层是 ripgrep；始终传 `glob: "**/*.md"` 限制范围                 |
+| 按文件名搜索        | `glob_search`         | <br />                                                 |
+| 写 / 覆盖文件      | `write_file`          | 新建或全量替换时设置 `overwrite: true`                           |
+| 局部编辑文件        | `search_replace_file` | 精确字符串替换；需先读取文件，复制精确目标字符串                               |
+| 创建目录          | `bash` + `mkdir -p`   | 必须在 `local` 任务里执行；无原生目录创建工具                            |
+| 抓网页转 Markdown | 派发 `subagent` 任务      | 派 subagent 抓取并清洗 URL 为 Markdown，再由 `local` 任务存入 `raw/` |
+| 执行命令 / 脚本     | `bash`                | 用于 lint、sha256、git 提交；wiki 操作需在 `local` 任务内执行          |
+| 路径解析          | 优先使用绝对路径              | `~` 不一定能展开；始终使用绝对路径（如 `/Users/<你的用户名>/wiki`）           |
+
+**Aime 专有注意事项：**
+
+1. **必须使用 Local 任务（最关键）：** wiki vault 在用户本机。所有 wiki 的文件读写、git 操作，**必须在** **`task_type=local`** **的本地任务中执行**，云端 Aime 本体只负责协调和派发，不直接操作。
+2. **每次变更后 Git 提交：** 每次 `ingest`、`update`、`archive` 操作后，`local` 任务必须在 wiki 目录内执行 `git add . && git commit -m "<action>: <subject>"`，作为跨 Agent 的审计轨迹。
+3. **`author_agent`** **frontmatter 字段：** 由 Aime 创建或实质性更新的每个 wiki 页面，YAML frontmatter 中必须包含 `author_agent: Aime`。
+4. **路径纪律：** 在 §2.1 中硬编码你环境的 wiki 根目录（如 `/Users/<用户名>/wiki`）；不要用 `~/wiki`，因为 `~` 展开在 Aime 执行上下文中不能保证。
+5. **Fetch 通过 subagent：** ingest 时若需要下载 URL，Aime 先派 `subagent` 任务抓取并清洗为 Markdown，再派 `local` 任务写入 `raw/`，两步顺序执行。
+6. **Lint 实现：** lint 时，Aime 通过 `local` 任务内的 `bash` 将临时 Python 脚本写入 `/tmp/wiki_lint.py`，再用 `python3 /tmp/wiki_lint.py <WIKI_ROOT>` 执行。
+
+***
 
 ## 7. 变更记录（meta）
 
@@ -386,4 +418,6 @@ Hermes 有自带的官方实现（v2.1.0）：`~/.hermes/skills/research/llm-wik
 
 ```
 ## [2026-04-24] human | 初始版本，基于 Hermes llm-wiki v2.1.0 移植，§6.2 Trae 节完整，§6.4/§6.5 占位
+## [2026-04-25] Aime | 新增 §6.6 Aime 适配节。包含工具映射表、local 任务路由规则、author_agent 字段要求和每次变更后 git 提交策略。
 ```
+

@@ -375,6 +375,33 @@ Hermes ships an official version: `~/.hermes/skills/research/llm-wiki/SKILL.md` 
 
 ---
 
+### 6.6 Aime
+
+> Aime is ByteDance's cloud-hosted AI assistant. It operates on a **mixed local/cloud model**: the agent itself runs in the cloud, but file system operations on the user's personal wiki vault MUST be routed to a `local` task so they execute on the user's device. This is the most important Aime-specific caveat.
+
+| Semantic verb            | Aime tool / mechanism          | Notes |
+|--------------------------|-------------------------------|-------|
+| Read a file              | `read`                        | Line-range supported; files >30k chars are auto-truncated — paginate for large pages |
+| Search by content        | `grep_search`                 | ripgrep under the hood; always pass `glob: "**/*.md"` to limit scope |
+| Search by filename       | `glob_search`                 | |
+| Write / overwrite a file | `write_file`                  | Set `overwrite: true` for new or full-replacement writes |
+| Edit a file (partial)    | `search_replace_file`         | Exact-string replacement; read the file first, copy the exact target string |
+| Create a directory       | `bash` + `mkdir -p`           | Wrap in the `local` task; no native directory-creation tool |
+| Fetch web page to MD     | delegate to `subagent` task   | Dispatch a subagent to fetch and clean the URL into Markdown, then save to `raw/` |
+| Execute command / script | `bash`                        | For lint, sha256, git commits; wrap in `local` task for wiki operations |
+| Path resolution          | Absolute paths preferred      | `~` is NOT reliably expanded; always use absolute paths (e.g. `/Users/<you>/wiki`) |
+
+**Aime-specific caveats:**
+
+1. **Local task requirement (CRITICAL):** The wiki vault lives on the user's local machine. ALL file read/write/git operations on the wiki MUST be executed inside a `task_type=local` task — never directly by the cloud-side agent. Cloud-side Aime only orchestrates and delegates.
+2. **Git commit after every mutation:** After every `ingest`, `update`, or `archive` operation, the `local` task MUST run `git add . && git commit -m "<action>: <subject>"` inside the wiki directory. This is the cross-agent audit trail.
+3. **`author_agent` frontmatter field:** Every wiki page created or materially updated by Aime MUST include `author_agent: Aime` in its YAML frontmatter.
+4. **Path discipline:** Hard-code the wiki root (e.g. `/Users/<username>/wiki`) in §2.1 for your setup; do NOT use `~/wiki` since `~` expansion is not guaranteed in all Aime execution contexts.
+5. **Fetch via subagent:** For `ingest` operations that require downloading a URL, Aime dispatches a `subagent` task to fetch and clean the page into Markdown, then a `local` task writes the result to `raw/`. The two tasks run sequentially (fetch first, then write).
+6. **Lint implementation:** For lint runs, Aime writes a temporary Python script to `/tmp/wiki_lint.py` via `bash` inside a `local` task, then executes it with `python3 /tmp/wiki_lint.py <WIKI_ROOT>`.
+
+---
+
 ## 7. Changelog (meta)
 
 When onboarding a new agent or revising §1–§5, append an entry here AND log `meta` in the wiki's `log.md`.
@@ -383,4 +410,5 @@ Format: `## [YYYY-MM-DD] <agent-or-human> | <change>`
 
 ```
 ## [2026-04-24] human | Initial release. Ported from Hermes llm-wiki v2.1.0. §6.2 Trae complete; §6.4/§6.5 placeholders.
+## [2026-04-25] Aime | Added §6.6 Aime adapter section. Tool mapping, local-task routing rule, author_agent requirement, and git-commit-after-mutation policy.
 ```

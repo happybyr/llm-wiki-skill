@@ -2,11 +2,11 @@
 
 一个跨 Agent 通用的 Skill，用于维护 Karpathy 风格的 Obsidian 个人知识库。
 灵感来自 [Andrej Karpathy 的 LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)，
-规则主体移植自 [Hermes 的 `research/llm-wiki` skill](https://github.com/evilsocket/hermes) (v2.1.0, MIT)。
+规则主体移植自 [Hermes 的](https://github.com/evilsocket/hermes) [`research/llm-wiki`](https://github.com/evilsocket/hermes) [skill](https://github.com/evilsocket/hermes) (v2.1.0, MIT)。
 
 > **English README**: [README.md](./README.md)
 
----
+***
 
 ## 为什么要有这东西
 
@@ -18,7 +18,7 @@
 
 本 skill 告诉你的 Agent **如何**以纯 Markdown 文件维护这样一个知识库——不需要数据库、不依赖特殊工具、Obsidian 原生兼容。
 
-本仓库的独特贡献：把同一份 skill **做成跨 Agent 通用**（Trae、Hermes、Claude Code、OpenCode、Codex 等），通过**单一 SKILL 文件 + 通用核心（§1–§5）+ 各 Agent 定制节（§6）**实现。
+本仓库的独特贡献：把同一份 skill **做成跨 Agent 通用**（Trae、Hermes、Claude Code、OpenCode、Codex 等），通过\*\*单一 SKILL 文件 + 通用核心（§1–§5）+ 各 Agent 定制节（§6）\*\*实现。
 
 ## 特性
 
